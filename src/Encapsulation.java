@@ -18,13 +18,23 @@ class Employee{
     private int age;
 
     public void setName(String name){
-        this.name=name;
+        if (name!=null&&!name.trim().isEmpty()){
+            this.name=name;
+        }
+        else {
+            System.out.println("Invalid name input!!");
+        }
     }
     public String getName(){
         return name;
     }
     public void setSalary(double salary) {
-        this.salary = salary;
+        if (salary>=0){
+            this.salary=salary;
+        }
+        else {
+            System.out.println("Invalid salary input!!");
+        }
     }
     public double getSalary(){
         return salary;
