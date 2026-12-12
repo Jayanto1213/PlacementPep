@@ -1,3 +1,4 @@
+import java.util.Collections;
 import java.util.PriorityQueue;
 import java.util.Scanner;
 
@@ -5,7 +6,9 @@ public class PriorityQueuePractice {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        PriorityQueue<Integer> numbers = new PriorityQueue<>();
+        PriorityQueue<Integer> numbers = new PriorityQueue<>(Collections.reverseOrder());
+
+//        PriorityQueue<Integer> numbers = new PriorityQueue<>();
 
         System.out.print("Enter the Size of the elements : ");
         int n = sc.nextInt();
@@ -20,6 +23,7 @@ public class PriorityQueuePractice {
 
         if(!numbers.isEmpty()){
             System.out.println("Higest Priority : "+numbers.peek());
+
         }
 
         System.out.print("how manu elements you want to remove : ");
@@ -27,6 +31,7 @@ public class PriorityQueuePractice {
 
         if (remove<0){
             System.out.println("enter valid non- negative numbers");
+            return;
 
         }
         else {
