@@ -21,8 +21,7 @@ public class MapMethodsExample {
 
         for (Map.Entry<Integer, String> entry : students.entrySet()) {
             System.out.println("ID: " + entry.getKey() +
-                            ", Name: " + entry.getValue()
-            );
+                            ", Name: " + entry.getValue());
         }
     }
 }
