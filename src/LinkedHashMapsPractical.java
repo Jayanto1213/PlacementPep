@@ -39,10 +39,10 @@ public class LinkedHashMapsPractical {
         String remove = employees.remove(removeId);
 
         if (remove!=null){
-            System.out.println("Deleted Sucessfully : "+employees.remove(removeId));
+            System.out.println("Deleted Sucessfully : "+remove);
         }
         else {
-            System.out.println("Not found : " );
+            System.out.println("Employee Not found : " );
         }
 
         System.out.println("Total Employees : "+employees);
