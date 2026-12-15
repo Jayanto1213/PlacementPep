@@ -1,0 +1,48 @@
+import java.util.Map;
+import java.util.Scanner;
+import java.util.TreeMap;
+
+public class TreeMapExample2 {
+    public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+
+        Map<Integer,String> employees =new TreeMap<>();
+
+        System.out.print("Enter number of employees: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.print("Enter employee ID: ");
+            int id = sc.nextInt();
+            sc.nextLine();
+
+            System.out.print("Enter employee name: ");
+            String name = sc.nextLine().toLowerCase();
+
+            employees.put(id, name);
+        }
+
+        System.out.println("\nEmployee Records: " + employees);
+
+        System.out.println("Employee IDs: " + employees.keySet());
+
+        System.out.println("Employee Names: " + employees.values());
+
+        System.out.println("Smallesst ID : "+((TreeMap<Integer,String>)employees).firstEntry());
+
+        System.out.println("Largest ID : "+((TreeMap<Integer,String>)employees).lastEntry());
+
+        System.out.print("\nEnter ID to search: ");
+        int searchId = sc.nextInt();
+
+        if (employees.containsKey(searchId)) {
+            System.out.println("Employee Found: " + employees.get(searchId));
+        } else {
+            System.out.println("Employee Not Found!");
+        }
+
+        sc.close();
+    }
+}
