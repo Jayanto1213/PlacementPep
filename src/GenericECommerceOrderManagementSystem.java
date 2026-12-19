@@ -1,7 +1,25 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class GenericECommerceOrderManagementSystem {
     public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+
+        Store<Product2<Integer,Double>> store = new Store<>();
+
+        store.addProduct(new Product2<>(101, "Laptop", 55000.0, 10));
+        store.addProduct(new Product2<>(102, "Mouse", 750.0, 25));
+        store.addProduct(new Product2<>(103, "Keyboard", 1500.0, 15));
+        store.addProduct(new Product2<>(104,"Iron",750.0,61));
+
+
+        Customer<Integer> customer = new Customer<>(1,"jay","jay@gmail.com")
+        Order<Integer,Product2<Integer,Double>> order = new Order<>(10003,customer,false)
+
+                int choice;
+        while (true){
+
+        }
 
     }
 }
@@ -312,5 +330,17 @@ class Store<T extends Product2<?,?>>{
             System.out.println("Product not found");
         }
     }
-    public void checkStock()
+    public void checkStock(Object id){
+        T product = searchProduct(id);
+
+        if (product!=null){
+            System.out.println("Available stock : "+product.getProductQuantity());
+        }
+        else {
+            System.out.println("Product not found");
+        }
+    }
+    public boolean isDuplicate(Object id){
+        return searchProduct(id)!=null;
+    }
 }
