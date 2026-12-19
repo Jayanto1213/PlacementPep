@@ -19,6 +19,93 @@ public class GenericECommerceOrderManagementSystem {
                 int choice;
         while (true){
 
+            System.out.println("\n===== E-COMMERCE MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Product");
+            System.out.println("2. Display Products");
+            System.out.println("3. Search Product");
+            System.out.println("4. Remove Product");
+            System.out.println("5. Display Customer");
+            System.out.println("6. Create Order");
+            System.out.println("7. Add Product to Order");
+            System.out.println("8. Calculate Order Total");
+            System.out.println("9. Display Order");
+            System.out.println("10. Update Order Status");
+            System.out.println("11. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice){
+                case 1:
+                    System.out.print("Enter the productId : ");
+                    int id =sc.nextInt();
+                            if(store.isDuplicate(id)){
+                                System.out.println("Product ID already exist");
+                                break;
+                            }
+                            sc.nextLine();
+                    System.out.print("Enter Product Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Price: ");
+                    double price = sc.nextDouble();
+
+                    System.out.print("Enter Stock: ");
+                    int stock = sc.nextInt();
+                    if (price<0 && stock<0){
+                        System.out.println("Invalid price or stock");
+                    }
+                    store.addProduct(new Product2<>(id,name,price,stock));
+                    break;
+
+                case 2:
+                    store.displayProducts();
+                    break;
+
+                case 3:
+                    System.out.println("Enter the id to search product");
+                    int searchid = sc.nextInt();
+
+                    Product2<Integer,Double> found = store.searchProduct(searchid);
+
+                    if (found!=null){
+                        found.displayDetails();
+                    }
+                    else {
+                        System.out.println("Product not found");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter Product ID: ");
+                    int removeId = sc.nextInt();
+
+                    store.removeProduct(removeId);
+                    break;
+
+                case 5:
+                    customer.displayCustomer();
+                    break;
+
+                case 6:
+                    System.out.println("Order id already created");
+                    break;
+
+                case 7:
+                    System.out.print("Enter the product ID");
+                    int newid = sc.nextInt();
+                    Product2<Integer,Double> product = store.searchProduct(newid);
+
+                    if(product ==null){
+                        System.out.print("Product not found");
+                        break;
+                    }
+                    System.out.print("Entert he quantity");
+                    int num=sc.nextInt();
+                    if()
+
+            }
+
         }
 
     }
