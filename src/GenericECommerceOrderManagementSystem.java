@@ -1,0 +1,278 @@
+import java.util.ArrayList;
+
+public class GenericECommerceOrderManagementSystem {
+    public static void main(String[] args) {
+
+    }
+}
+
+class Product2<T,U extends Number>{
+    private T productId;
+    private String productName;
+    private U productPrice;
+    private int productQuantity;
+
+    public Product2(T productId,String productName,U productPrice,int productQuantity){
+        if (productPrice.doubleValue()<0||productQuantity<0){
+            throw new IllegalArgumentException("Invalid Price or stock");
+        }
+        this.productId=productId;
+        this.productName=productName;
+        this.productPrice=productPrice;
+        this.productQuantity=productQuantity;
+
+    }
+    public T getProductId(){
+        return productId;
+    }
+    public String getProductName(){
+        return productName;
+    }
+    public U getProductPrice(){
+        return productPrice;
+    }
+    public int getProductQuantity(){
+        return productQuantity;
+    }
+
+    //setter
+
+    public void setProductId(T productId){
+        this.productId=productId;
+    }
+    public void setProductName(String productName){
+        this.productName=productName;
+    }
+    public void setProductPrice(U productPrice){
+        if (productPrice.doubleValue()<0){
+            throw new IllegalArgumentException("Price must be positive");
+        }
+        this.productPrice=productPrice;
+    }
+    public void setProductQuantity(int productQuantity){
+        if (productQuantity<0){
+            throw new IllegalArgumentException("Stock cannot be negative");
+        }
+        this.productQuantity=productQuantity;
+    }
+
+    public void displayDetails(){
+        System.out.println("Product ID: " + productId);
+        System.out.println("Product Name: " + productName);
+        System.out.println("Product Price: " + productPrice);
+        System.out.println("Product quantity: " + productQuantity);
+        System.out.println("-------------------------");
+    }
+}
+
+class Customer<T>{
+    private T customerId;
+    private String customerName;
+    private String customerEmail;
+
+    public Customer(T customerId,String customerName,String customerEmail){
+        this.customerId=customerId;
+        this.customerName=customerName;
+        this.customerEmail=customerEmail;
+    }
+    public T getCustomerId(){
+        return customerId;
+    }
+    public String getCustomerName(){
+        return customerName;
+    }
+    public String getCustomerEmail(){
+        return customerEmail;
+    }
+
+    public void setCustomerId(T customerId){
+        this.customerId=customerId;
+    }
+    public void setCustomerName(String customerName){
+        this.customerName=customerName;
+    }
+    public void setCustomerEmail(String customerEmail){
+        this.customerEmail=customerEmail;
+    }
+    public void displaycustomer(){
+        System.out.println("Customer ID: " + customerId);
+        System.out.println("Customer Name: " + customerName);
+        System.out.println("Customer Email: " + customerEmail);
+    }
+
+
+}
+
+class OrderItem<T extends Product2<?,?>>{
+     private T product;
+     private int quantity;
+
+     public OrderItem(T product,int quantity){
+         if (quantity<=0) {
+             throw new IllegalArgumentException("Quantity must pe in Positive");
+         }
+             this.product = product;
+             this.quantity = quantity;
+
+     }
+
+     //getter
+    public T getProduct(){
+         return product;
+    }
+    public int getQuantity(){
+         return quantity;
+    }
+
+
+     public double calculateSubtotal(){
+         return product.getProductPrice().doubleValue()*quantity;
+     }
+
+     public boolean isStockavailable(){
+
+         return product.getProductQuantity()>=quantity;
+     }
+
+     public boolean reduceStock(){
+         if(isStockavailable()){
+             product.setProductQuantity(product.getProductQuantity()-quantity);
+             return true;
+         }
+
+         return false;
+
+     }
+}
+
+class Order<T,U extends Product2<?,?>>{
+    private T orderId;
+    private Customer<?> customer;
+    private ArrayList<OrderItem<U>> orderItems;
+    private boolean orderStatus;
+
+    public Order(T orderId,Customer<?> customer,boolean orderStatus){
+        this.orderId=orderId;
+        this.customer=customer;
+        this.orderItems= new ArrayList<>();
+        this.orderStatus=orderStatus;
+    }
+
+    public T getOrderId(){
+        return orderId;
+    }
+    public Customer<?> getCustomer(){
+        return customer;
+    }
+    public ArrayList<OrderItem<U>> getOrderList(){
+        return orderItems;
+    }
+    public boolean getOrderStatus(){
+        return orderStatus;
+    }
+
+
+//    public void setOrderId(T orderId){
+//        this.orderId=orderId;
+//    }
+//    public void setCustomer(Customer<?> customer){
+//        this.customer=customer;
+//    }
+//    public void setOrderList(ArrayList<OrderItem<U>> orderItems){
+//        this.orderItems=new ArrayList<>();
+//    }
+//    public void setOrderStatus(boolean orderStatus){
+//        this.orderStatus=orderStatus;
+//    }
+
+    //add product to order
+    public void addProduct(U product,int quantity){
+        if (orderStatus){
+            System.out.println("Order already confirmed");
+            return;
+        }
+        if (quantity<=0){
+            System.out.println("Quantity must be positive");
+            return;
+        }
+        //handle duplicate order
+        for (OrderItem<U> item : orderItems){
+            if (item.getProduct().getProductId().equals(product.getProductId())){
+                int newQuantity =item.getQuantity()+quantity;
+
+                if (product.getProductQuantity()< newQuantity){
+                    System.out.println("Insufficient Stock");
+                    return;
+
+                }
+                orderItems.remove(item);
+                orderItems.add(new OrderItem<>(product,newQuantity));
+                System.out.println("Product quantity updated in stock");
+                return;
+            }
+        }
+        OrderItem<U> item =new OrderItem<>(product,quantity);
+
+        if (item.isStockavailable()){
+            orderItems.add(item);
+            System.out.println("Product added to order");
+        }
+        else {
+            System.out.println("Insufficient stock");
+        }
+    }
+    //claculate total
+
+    public double calculateTotal(){
+        double total =0;
+
+        for (OrderItem<U> item : orderItems){
+            total+=item.calculateSubtotal();
+        }
+        return total;
+    }
+
+    //display order
+
+    public void displayOrder(){
+        if (orderItems.isEmpty()){
+            System.out.println("Stock is empty");
+            return;
+        }
+
+        System.out.println("\n===== ORDER DETAILS =====");
+
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer: " + customer.getCustomerName());
+        System.out.println("Status: " +
+                (orderStatus ? "Confirmed" : "Pending"));
+
+        for (OrderItem<U> item : orderItems){
+            item.getProduct().displayDetails();
+            System.out.println("Order quantity : "+item.getQuantity());
+            System.out.println("Subtotal : "+item.calculateSubtotal());
+
+        }
+        System.out.println("Total : "+calculateTotal());
+    }
+
+    //update status
+
+    public void updateOrderstatus(boolean status){
+        if (status && !orderStatus){
+            if(orderItems.isEmpty()){
+                System.out.println("Cannot confirm an empty order");
+                return;
+            }
+            //validate every item
+            for (OrderItem<U> item:orderItems){
+                if (!item.isStockavailable()){
+                    System.out.println("Insufficient stock. Order not confirmed");
+                }
+                return;
+            }
+            for ()
+        }
+
+    }
+}
