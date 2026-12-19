@@ -94,7 +94,7 @@ class Customer<T>{
     public void setCustomerEmail(String customerEmail){
         this.customerEmail=customerEmail;
     }
-    public void displaycustomer(){
+    public void displayCustomer(){
         System.out.println("Customer ID: " + customerId);
         System.out.println("Customer Name: " + customerName);
         System.out.println("Customer Email: " + customerEmail);
@@ -170,20 +170,6 @@ class Order<T,U extends Product2<?,?>>{
     public boolean getOrderStatus(){
         return orderStatus;
     }
-
-
-//    public void setOrderId(T orderId){
-//        this.orderId=orderId;
-//    }
-//    public void setCustomer(Customer<?> customer){
-//        this.customer=customer;
-//    }
-//    public void setOrderList(ArrayList<OrderItem<U>> orderItems){
-//        this.orderItems=new ArrayList<>();
-//    }
-//    public void setOrderStatus(boolean orderStatus){
-//        this.orderStatus=orderStatus;
-//    }
 
     //add product to order
     public void addProduct(U product,int quantity){
@@ -271,8 +257,60 @@ class Order<T,U extends Product2<?,?>>{
                 }
                 return;
             }
-            for ()
-        }
+            //after all check pass
+            for (OrderItem<U> item : orderItems){
+                item.reduceStock();
+            }
+            orderStatus =true;
+            System.out.println("Order is confirmed successfully");
 
+        }
+        else if (!status&& orderStatus){
+            System.out.println("Confirmed order cannot be canceled in this version");
+        }
+        else {
+            orderStatus=status;
+            System.out.println("Order status updated");
+        }
     }
+}
+
+class Store<T extends Product2<?,?>>{
+    private ArrayList<T>products =new ArrayList<>();
+
+    public void addProduct(T product){
+        products.add(product);
+        System.out.println("Product added successfully");
+    }
+    public void displayProducts(){
+
+        if (products.isEmpty()){
+            System.out.println("stock is empty");
+            return;
+        }
+        for (T product : products){
+            product.displayDetails();
+        }
+    }
+    public T searchProduct(Object id){
+        for (T product =products){
+
+            if (product.getProductId().equals(id)){
+                return product;
+            }
+        }
+        return null;
+    }
+    public void removeProduct(Object id){
+        T product = searchProduct(id);
+
+        if (product!=null){
+            products.remove(product);
+            System.out.println("Product removed successfully");
+        }
+        else {
+            System.out.println("Product not found");
+        }
+    }
+    public void checkStock()
 }
