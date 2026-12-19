@@ -13,8 +13,8 @@ public class GenericECommerceOrderManagementSystem {
         store.addProduct(new Product2<>(104,"Iron",750.0,61));
 
 
-        Customer<Integer> customer = new Customer<>(1,"jay","jay@gmail.com")
-        Order<Integer,Product2<Integer,Double>> order = new Order<>(10003,customer,false)
+        Customer<Integer> customer = new Customer<>(1,"jay","jay@gmail.com");
+        Order<Integer,Product2<Integer,Double>> order = new Order<>(10003,customer,false);
 
                 int choice;
         while (true){
@@ -93,23 +93,45 @@ public class GenericECommerceOrderManagementSystem {
 
                 case 7:
                     System.out.print("Enter the product ID");
-                    int newid = sc.nextInt();
-                    Product2<Integer,Double> product = store.searchProduct(newid);
+                    int productId = sc.nextInt();
+                    Product2<Integer,Double> product = store.searchProduct(productId);
 
                     if(product ==null){
                         System.out.print("Product not found");
                         break;
                     }
                     System.out.print("Entert he quantity");
-                    int num=sc.nextInt();
-                    if()
+                    int quantity=sc.nextInt();
+                    if(product.getProductQuantity()<quantity){
+                        System.out.println("Insufficient stock");
+                        break;
+                    }
+                    order.addProduct(product,quantity);
+                    break;
 
-            }
+                case 8:
+                    order.calculateTotal();
+                    break;
 
-        }
+                case 9:
+                    order.displayOrder();
+                    break;
 
+                case 10:
+                    order.updateOrderstatus(true);
+                    break;
+
+                case 11:
+                    System.out.println("Exiting.....");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice !!!");
+                    }
+                }
+          }
     }
-}
 
 class Product2<T,U extends Number>{
     private T productId;
@@ -398,8 +420,7 @@ class Store<T extends Product2<?,?>>{
         }
     }
     public T searchProduct(Object id){
-        for (T product =products){
-
+        for (T product : products){
             if (product.getProductId().equals(id)){
                 return product;
             }
