@@ -52,7 +52,7 @@ public class GenericECommerceOrderManagementSystem {
 
                     System.out.print("Enter Stock: ");
                     int stock = sc.nextInt();
-                    if (price<0 && stock<0){
+                    if (price<0 || stock<0){
                         System.out.println("Invalid price or stock");
                     }
                     store.addProduct(new Product2<>(id,name,price,stock));
