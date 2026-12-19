@@ -381,8 +381,8 @@ class Order<T,U extends Product2<?,?>>{
             for (OrderItem<U> item:orderItems){
                 if (!item.isStockavailable()){
                     System.out.println("Insufficient stock. Order not confirmed");
+                    return;
                 }
-                return;
             }
             //after all check pass
             for (OrderItem<U> item : orderItems){
