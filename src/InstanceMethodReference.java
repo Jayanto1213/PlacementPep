@@ -11,6 +11,7 @@ public class InstanceMethodReference {
         Consumer<String> ref = obj::display;
 
         ref.accept("JAY");
+        //Reference to an Instance Method of a Particular Object
 
     }
 }
