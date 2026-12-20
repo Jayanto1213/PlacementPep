@@ -18,7 +18,7 @@ public class LargestNumberUsingLambda {
         };
 
         int result =obj.value(new int[]{23,34,24,35,56,78});
-        System.out.println("largestNumber : "+result);
+        System.out.println("largestNumber in an Array : "+result);
 
     }
 }
