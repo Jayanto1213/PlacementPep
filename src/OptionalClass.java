@@ -15,5 +15,16 @@ public class OptionalClass {
 
         Optional<String> name1=Optional.empty();
         System.out.println(name1);
+
+
+        System.out.println("======================Practice problem========================");
+        Optional<String>java=Optional.of("java");
+        System.out.println(java.get());
+
+        Optional<String> next=Optional.of(null);
+        System.out.println(next);
+
+        Optional<String> nextTo=Optional.ofNullable(null);
+        System.out.println(nextTo);
     }
 }
