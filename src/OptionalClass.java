@@ -21,10 +21,29 @@ public class OptionalClass {
         Optional<String>java=Optional.of("java");
         System.out.println(java.get());
 
-        Optional<String> next=Optional.of(null);
-        System.out.println(next);
+//        Optional<String> next=Optional.of(null);
+//        System.out.println(next);
 
         Optional<String> nextTo=Optional.ofNullable(null);
         System.out.println(nextTo);
+
+        System.out.println("==============isPresent()===============");
+        Optional<String>java1=Optional.of("java");
+        System.out.println(java.isPresent());
+
+        Optional<String> next=Optional.empty();
+        System.out.println(next.isPresent());
+
+        System.out.println("++++++++++++++++++ifPresent()+++++++++++++++++++++++++");
+
+        Optional<String>hello=Optional.of("Tanu");
+        hello.ifPresent(n-> System.out.println(n));
+
+        Optional<String>hellojii=Optional.ofNullable(null);
+        String r=hellojii.orElse("Guest");
+        System.out.println(r);
+
+        System.out.println("=============================");
+
     }
 }
