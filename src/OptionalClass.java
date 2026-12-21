@@ -39,11 +39,14 @@ public class OptionalClass {
         Optional<String>hello=Optional.of("Tanu");
         hello.ifPresent(n-> System.out.println(n));
 
+
+        System.out.println("========================orElse()===========================");
+
+
         Optional<String>hellojii=Optional.ofNullable(null);
         String r=hellojii.orElse("Guest");
         System.out.println(r);
 
-        System.out.println("=============================");
 
     }
 }
