@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class StreamAPIExample {
     public static void main(String[] args) {
@@ -36,6 +37,12 @@ public class StreamAPIExample {
                 .sorted()
                 .distinct()
                 .forEach(System.out::println);
+
+        System.out.println("collect()");
+
+        List<Integer> result =arr.stream()
+                .filter(n->n>20)
+                .collect(Collectors.toList());
 
     }
 }
