@@ -10,5 +10,10 @@ public class OptionalClass {
         String names =null;
         Optional<String> result =Optional.ofNullable(names);
         System.out.println(result);
+
+        //Optional.empty()
+
+        Optional<String> name1=Optional.empty();
+        System.out.println(name1);
     }
 }
