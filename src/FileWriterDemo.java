@@ -3,7 +3,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class FileWriterDemo {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) {
         try(FileWriter writer = new FileWriter("employee.txt",true)) {
 
             writer.write("\nEmployee Name : Jayanto\n");
