@@ -1,4 +1,5 @@
-Name: Jayanto
-Name: Tanu
-Name: Isha
-Name: Patel
+101,Jayanto,Backend,45000
+102,Tanu,Frontend,55000
+103,Isha,Backend,65000
+104,Rahul,QA,35000
+105,Aman,Backend,75000
