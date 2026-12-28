@@ -1,6 +1,4 @@
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class BankTransactionProcessingSystem {
@@ -41,6 +39,17 @@ public class BankTransactionProcessingSystem {
 
         System.out.println("Final BAlance : "+account.getBalance());
         System.out.println("Successful Transactions : " + account.getTransactionCount());
+
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+        Callable<Integer> task=()->{
+           return account.getBalance();
+        };
+
+        Future<Integer> future =executorService.submit(task);
+        System.out.println("Balance : "+future.get());
+
+        executorService.shutdown();
 
 
 
