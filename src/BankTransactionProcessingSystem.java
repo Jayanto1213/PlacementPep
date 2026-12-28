@@ -1,3 +1,4 @@
+import java.sql.Time;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -44,6 +45,8 @@ public class BankTransactionProcessingSystem {
 
         Callable<Integer> task=()->{
             int balance = account.getBalance();
+            System.out.println("Generating bank report...");
+            Thread.sleep(5000);
             if(balance<0){
                 throw new IllegalArgumentException("Negative balance not allowed");
             }
@@ -52,12 +55,30 @@ public class BankTransactionProcessingSystem {
 
         Future<Integer> future =executorService.submit(task);
 
+        Thread.sleep(1000);
+
+//        future.cancel(true);
+
+//        System.out.println("Report cancelled: " + future.isCancelled());
+//        System.out.println("Task completed: " + future.isDone());
+
         try{
-            System.out.println("Account balance: "+future.get());
+//            System.out.println("Account balance: "+future.get());
+            System.out.println("Account Balance : "+future.get(2, TimeUnit.SECONDS));
         }
         catch (ExecutionException e){
             System.out.println("Balance calculation failed!");
             System.out.println("Reason : "+e.getCause());
+        }
+        catch (TimeoutException e){
+            System.out.println("Report generation timeout!!");
+            System.out.println("Report cancelled: " + future.isCancelled());
+        }
+        catch (CancellationException e) {
+            System.out.println("Report was cancelled successfully!");
+        }
+        catch (InterruptedException e){
+            Thread.currentThread().interrupt();
         }
 
         executorService.shutdown();
