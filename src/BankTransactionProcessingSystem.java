@@ -1,6 +1,7 @@
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class BankTransactionProcessingSystem {
     public static void main(String[] args)throws Exception {
@@ -39,6 +40,7 @@ public class BankTransactionProcessingSystem {
         executor.awaitTermination(10, TimeUnit.SECONDS);
 
         System.out.println("Final BAlance : "+account.getBalance());
+        System.out.println("Successful Transactions : " + account.getTransactionCount());
 
 
 
@@ -46,25 +48,33 @@ public class BankTransactionProcessingSystem {
 }
 
 class HDFCaccount{
+    private AtomicInteger counter =new AtomicInteger(0);
     private  int balance = 10000;
 
 
     public synchronized void withdraw(int amount){
         if (balance>=amount){
             balance=balance-amount;
+            counter.getAndIncrement();
             System.out.println("Withdraw amount : "+amount);
         }
         else {
             System.out.println("Insufficient balance.");
         }
 
+
     }
     public synchronized void deposit(int amount){
         balance=balance+amount;
+        counter.getAndIncrement();
         System.out.println("Deposit amount : "+amount);
 
     }
     public synchronized int getBalance(){
         return balance;
+    }
+
+    public int getTransactionCount(){
+        return counter.get();
     }
 }
