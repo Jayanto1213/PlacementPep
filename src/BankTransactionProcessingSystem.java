@@ -37,17 +37,28 @@ public class BankTransactionProcessingSystem {
         executor.shutdown();
         executor.awaitTermination(10, TimeUnit.SECONDS);
 
-        System.out.println("Final BAlance : "+account.getBalance());
+        System.out.println("Final Balance : "+account.getBalance());
         System.out.println("Successful Transactions : " + account.getTransactionCount());
 
         ExecutorService executorService = Executors.newSingleThreadExecutor();
 
         Callable<Integer> task=()->{
-           return account.getBalance();
+            int balance = account.getBalance();
+            if(balance<0){
+                throw new IllegalArgumentException("Negative balance not allowed");
+            }
+            return balance;
         };
 
         Future<Integer> future =executorService.submit(task);
-        System.out.println("Balance : "+future.get());
+
+        try{
+            System.out.println("Account balance: "+future.get());
+        }
+        catch (ExecutionException e){
+            System.out.println("Balance calculation failed!");
+            System.out.println("Reason : "+e.getCause());
+        }
 
         executorService.shutdown();
 
@@ -58,7 +69,7 @@ public class BankTransactionProcessingSystem {
 
 class HDFCaccount{
     private AtomicInteger counter =new AtomicInteger(0);
-    private  int balance = 10000;
+    private  int balance = -10000;
 
 
     public synchronized void withdraw(int amount){
