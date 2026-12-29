@@ -1,4 +1,4 @@
-import java.sql.Time;
+
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -72,6 +72,8 @@ public class BankTransactionProcessingSystem {
         }
         catch (TimeoutException e){
             System.out.println("Report generation timeout!!");
+
+            future.cancel(true);
             System.out.println("Report cancelled: " + future.isCancelled());
         }
         catch (CancellationException e) {
