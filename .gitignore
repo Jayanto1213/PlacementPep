@@ -27,3 +27,18 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+# Maven
+target/
+**/target/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Java compiled files
+*.class
+
+# Local secrets
+.env
+.env.*
+!.env.example
