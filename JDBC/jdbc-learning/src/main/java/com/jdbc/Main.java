@@ -1,3 +1,4 @@
+
 package com.jdbc;
 
 import java.sql.*;
@@ -22,6 +23,7 @@ public class Main {
                 Connection connection = DriverManager.getConnection(url, username, password);
                 Statement statement = connection.createStatement()
         ) {
+
             int rowsAffected = statement.executeUpdate(query);
             System.out.println(rowsAffected + " student inserted successfully");
 
