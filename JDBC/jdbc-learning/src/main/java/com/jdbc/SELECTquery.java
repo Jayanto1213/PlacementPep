@@ -5,11 +5,10 @@ import java.sql.*;
 public class SELECTquery {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/jdbc_learning";
-        String username = "jdbc_user";
-        String password = "JayJdbc@2026";
+        String username = System.getenv("DB_USERNAME");
+String password = System.getenv("DB_PASSWORD");
 
-        String query = "SELECT * FROM students";
-
+String query = "SELECT * FROM students WHERE age > 23";
         if (username ==null||password==null){
             System.out.println("Database Credential is wrong");
             return;
